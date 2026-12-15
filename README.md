@@ -1,51 +1,52 @@
-# 3-Year Spend Analysis Automation with Alteryx
+# Spend Approval Analytics and Leadership Presentations
 
 ## Overview
 
-A dynamic Alteryx workflow that keeps a 3-year view of company spend current. It downloads new data from set endpoints, then cleans, combines, and summarizes the data with little manual work.
+Presentation slides for the executive leadership team (XLT) to review and approve spend above the approval limit. The analysis behind the slides finds delays at each approval level and checks savings data.
 
 ## Problem
 
-Spend data came from many sources and changed often. Manual updates were slow and easy to get wrong. Leaders needed a current view without waiting for a rebuild each time.
+Spend above the limit needs senior approval. Requests can wait a long time. Leaders needed to see where the time goes, and needed to trust the savings numbers before they approve spend.
 
 ## What I built
 
-- A workflow that connects to set data endpoints and pulls new files automatically.
-- Cleaning steps that fix formats, remove duplicates, and handle missing values.
-- Combining steps that join spend data into one table across 3 years.
-- Summary outputs by category, supplier, and time period for review.
-- A repeatable process so the analysis runs the same way each time.
+- Analysis of request data from start to finish, split by approval level.
+- Measures of time taken at each level to find where delays happen.
+- Checks on savings data to confirm the claimed savings are correct.
+- Clear slides for XLT that show the key facts, the delay points, and a clear ask.
+- Short, direct wording and simple charts so leaders can decide in one meeting.
 
 ## Tools
 
-Alteryx, Excel, Python (pandas)
+Python (pandas), SQL, Excel, PowerPoint
 
 ## Sample code
 
-The real workflow runs in Alteryx. This repo includes a small Python version of the same steps, so anyone can run it. It uses **fake sample data** with 14 spend rows, including one duplicate and one incomplete row. It is not company data.
+This repo includes a small runnable example. It uses **fake sample data** with 12 spend requests. It is not company data.
 
 Files:
 
-- `spend_analysis.py` - the script.
-- `spend_sample.csv` - fake sample data.
+- `approval_lag_analysis.py` - the analysis script.
+- `sample_approvals.csv` - fake sample data. Each request has dates at each approval level, plus claimed and verified savings.
 
 How to run:
 
 ```
 pip install pandas
-python spend_analysis.py
+python approval_lag_analysis.py
 ```
 
-What the script does:
+What the script shows:
 
-1. Loads the spend data.
-2. Cleans text, removes 1 duplicate invoice, and drops 1 incomplete row.
-3. Adds the year so the report covers 3 years.
-4. Summarizes spend by year, category, and supplier.
-5. Saves the cleaned data to `spend_summary.csv`.
+1. Average, median, and maximum days spent at each approval level.
+2. How many requests wait longer than the 7-day delay limit at each level.
+3. The slowest approval step and the average wait by category.
+4. Claimed savings compared with verified savings, and the requests with the largest gap.
+
+It writes the full results to `analyzed_approvals.csv`.
 
 ## Outcome
 
-The workflow gives a current spend view with minimal manual effort. It frees time for analysis and reduces manual errors.
+Leaders see where approvals slow down and can act on the causes. They approve spend with verified savings data. The slides turn analysis into a clear decision.
 
-Note: The real project is work done for my employer. The data and the workflow belong to the company. The code here uses sample data. I can walk through the design in an interview.
+Note: The real project is work done for my employer. The data and slides belong to the company. This page describes my approach, and the code here uses sample data. I can walk through the method in an interview.
