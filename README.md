@@ -1,1 +1,27 @@
-# spend-approval-analytics
+# Spend Approval Analytics and Leadership Presentations
+
+## Overview
+
+Presentation slides for the executive leadership team (XLT) to review and approve spend above the approval limit. The analysis behind the slides finds delays at each approval level and checks savings data.
+
+## Problem
+
+Spend above the limit needs senior approval. Requests can wait a long time. Leaders needed to see where the time goes, and needed to trust the savings numbers before they approve spend.
+
+## What I built
+
+- Analysis of request data from start to finish, split by approval level.
+- Measures of time taken at each level to find where delays happen.
+- Checks on savings data to confirm the claimed savings are correct.
+- Clear slides for XLT that show the key facts, the delay points, and a clear ask.
+- Short, direct wording and simple charts so leaders can decide in one meeting.
+
+## Tools
+
+Python (pandas), SQL, Excel, PowerPoint
+
+## Outcome
+
+Leaders see where approvals slow down and can act on the causes. They approve spend with verified savings data. The slides turn analysis into a clear decision.
+
+Note: This is a work project. The data and slides belong to my employer. This page describes my approach. I can walk through the method in an interview.
